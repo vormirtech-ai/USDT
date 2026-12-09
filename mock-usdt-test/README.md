@@ -5,6 +5,24 @@ It has no value and is not affiliated with Tether. **Anyone can mint unlimited t
 Never deploy it to mainnet or present it as real USDT. The scripts refuse any chain other
 than Hardhat local (31337) and Sepolia (11155111).
 
+## 30-day expiry
+
+- Every minted batch is valid for 30 days: it expires at the first 00:00 UTC at least
+  30 days after the mint, so it lives 30 to 31 days.
+- Transfers keep the original expiry; receiving tokens never resets the clock.
+- Transfers spend the soonest-expiring tokens first.
+- Expired tokens drop out of `balanceOf` / `totalSupply` and cannot be transferred.
+- `balanceDetails(address)` lists an account's valid batches with their expiry timestamps.
+
+## Cost: free
+
+Everything here costs nothing:
+- **Local:** `npx hardhat test` and `npx hardhat node` need no wallet, ETH or account.
+- **Sepolia:** gas is paid in Sepolia test ETH, which has no value and comes from free faucets.
+  A deploy uses about 0.9M gas and a transfer about 145k gas.
+- **RPC:** the free tier of Alchemy or Infura, or a public Sepolia RPC endpoint.
+- **Etherscan verification:** a free Etherscan API key.
+
 ## Setup
 
 ```bash
