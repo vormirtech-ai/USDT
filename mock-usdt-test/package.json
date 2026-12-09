@@ -1,0 +1,27 @@
+{
+  "name": "mock-usdt-test",
+  "version": "1.0.0",
+  "description": "TESTNET-ONLY mock 6-decimal stablecoin (mUSDT) for Sepolia testing.",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "preflight": "hardhat run scripts/preflight.ts --network sepolia",
+    "deploy": "hardhat run scripts/deploy.ts --network sepolia",
+    "transfer": "hardhat run scripts/transfer.ts --network sepolia"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0",
+    "solc": "^0.8.24",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.8.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  },
+  "private": true
+}
